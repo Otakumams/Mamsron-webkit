@@ -3,51 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>ElNino | PS5 WebKit</title>
+<meta name="theme-color" content="#080a0f">
+<title>ELNINO — PS5 Jailbreak</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="shell">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">E<span>.</span></div>
-      <div><p class="eyebrow">PLAYSTATION 5 · WEBKIT TOOL</p><h1>ELNINO</h1><p id="fw-detect" class="firmware" aria-live="polite" hidden></p></div>
-    </div>
-    <div class="top-meta"><span class="pulse"></span><span>LOCAL SESSION</span><span class="divider"></span><strong>14.00</strong></div>
+<main class="app">
+  <header class="brand">
+    <div class="mark">E<span>.</span></div>
+    <div><h1>ELNINO</h1><p>PS5 WEBKIT JAILBREAK</p></div>
   </header>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="kicker">NATIVE BOOTSTRAP INTERFACE</p>
-      <h2>Une interface claire.<br><em>Un lancement maîtrisé.</em></h2>
-      <p class="sub">Initialisation du module ElNino. Garde ta console stable et suis les messages affichés dans le terminal.</p>
-      <div class="chips"><span>PS5</span><span>FIRMWARE 14.00</span><span>WEBKIT</span></div>
-    </div>
-    <div class="orb" aria-hidden="true"><div class="orb-core">E</div><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-ring ring-c"></div></div>
+
+  <section class="launcher">
+    <div class="console-icon" aria-hidden="true"><span></span></div>
+    <p class="eyebrow">PLAYSTATION 5</p>
+    <h2>Prêt à démarrer</h2>
+    <p class="description">Connecte-toi depuis le navigateur de ta PS5, puis lance le processus.</p>
+    <p id="fw-detect" class="firmware" aria-live="polite" hidden></p>
+    <button id="launch-button" type="button">LAUNCH JAILBREAK</button>
+    <div class="status"><span id="status-dot"></span><span id="status-text">EN ATTENTE</span></div>
   </section>
-  <section class="terminal" aria-label="Journaux d'exécution">
-    <div class="terminal-head">
-      <div class="terminal-label"><span class="terminal-icon">›_</span><div><strong>Console système</strong><small>ELNINO / OUTPUT</small></div></div>
-      <div class="state"><span class="state-dot" id="status-dot"></span><span id="status-text">EN ATTENTE</span></div>
-    </div>
-    <div class="terminal-body" id="log-output"><div class="terminal-welcome"> <span class="prompt">SYSTEM</span> <span>Initialisation de l'interface…</span></div><pre id="console"></pre></div>
-    <div class="terminal-foot"><span>SESSION OUTPUT</span><span id="log-count">READY</span></div>
+
+  <section class="output" aria-label="Journaux d'exécution">
+    <div class="output-head"><span>JOURNAL D’EXÉCUTION</span><span id="log-count">LIVE</span></div>
+    <div id="log-output"><div class="welcome">En attente du lancement…</div><pre id="console"></pre></div>
   </section>
-  <p id="success-banner" class="success-banner" role="status" hidden></p>\n  <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>\n  <footer><span>ELNINO COMMUNITY BUILD</span><span>Interface personnalisée · MAMSRON</span></footer>
+  <p id="success-banner" class="success-banner" role="status" hidden></p>
+  <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>
+  <footer>ELNINO COMMUNITY BUILD <span>·</span> MAMSRON</footer>
 </main>
 <script>
 (function () {
   const FALLBACK = 'https://breadjs.github.io/elnino/src/main.js';
-  const cacheBust = '?v=' + Date.now();
-  function load(src, onerror) {
-    const script = document.createElement('script');
-    script.src = src + cacheBust;
-    script.async = false;
-    if (onerror) script.onerror = onerror;
-    document.body.appendChild(script);
-  }
-  load('src/main.js', function () { load(FALLBACK); });
+  const script = document.createElement('script');
+  script.src = 'src/main.js?v=' + Date.now();
+  script.onerror = function () {
+    const fallback = document.createElement('script');
+    fallback.src = FALLBACK + '?v=' + Date.now();
+    document.body.appendChild(fallback);
+  };
+  document.body.appendChild(script);
 })();
 </script>
 </body>
