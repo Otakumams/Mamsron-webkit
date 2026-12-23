@@ -175,4 +175,21 @@ function show_success() {
 }
 //#endregion
 
-main().catch((error) => logger.error((error && error.stack) || error));
+const launchButton = document.getElementById('launch-button');
+if (launchButton) {
+  launchButton.addEventListener('click', async () => {
+    launchButton.disabled = true;
+    launchButton.textContent = 'JAILBREAK EN COURS…';
+    set_status('INITIALISATION');
+    try {
+      await main();
+    } catch (error) {
+      logger.error((error && error.stack) || error);
+      set_status('ÉCHEC');
+      launchButton.disabled = false;
+      launchButton.textContent = 'RÉESSAYER';
+    }
+  });
+} else {
+  main().catch((error) => logger.error((error && error.stack) || error));
+}
