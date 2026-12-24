@@ -97,8 +97,12 @@ async function main() {
       typeof SUPPORTED_FIRMWARES !== 'undefined' ? SUPPORTED_FIRMWARES.join(', ') : '(none)';
     logger.info(`Firmware ${FW_VERSION} is not supported by Mamsron.`);
     logger.info(`Supported firmwares: ${list}.`);
-    set_status('Unsupported firmware');
-    return;
+    set_status('FIRMWARE NON VALIDÉ');
+    if (launchButton) {
+      launchButton.disabled = true;
+      launchButton.textContent = 'FIRMWARE NON VALIDÉ';
+    }
+    return { ok: false, verdict: 'unsupported firmware' };
   }
 
   logger.info(`Detected PS5 firmware ${FW_VERSION} — supported.`);
@@ -107,15 +111,27 @@ async function main() {
   if (typeof OFFSETS === 'undefined' || OFFSETS.firmware !== FW_VERSION) {
     throw new Error(`Offsets do not match firmware ${FW_VERSION}`);
   }
-  if (OFFSETS.calibrated === false) {
-    logger.info(`offsets: placeholder values for ${FW_VERSION}`);
+  if (OFFSETS.calibrated !== true) {
+    logger.error(`Firmware ${FW_VERSION}: offsets non calibrés — exécution bloquée.`);
+    set_status('OFFSETS NON VALIDÉS');
+    if (launchButton) {
+      launchButton.disabled = true;
+      launchButton.textContent = 'FIRMWARE NON VALIDÉ';
+    }
+    return { ok: false, verdict: 'offsets not calibrated' };
   }
   await load_script(`src/firmware/calibration/${FW_VERSION}.js`);
   if (typeof GEOMETRY === 'undefined' || GEOMETRY.firmware !== FW_VERSION) {
     throw new Error(`Calibration does not match firmware ${FW_VERSION}`);
   }
   if (!GEOMETRY.calibrated) {
-    logger.info(`geometry: placeholder values for ${FW_VERSION}`);
+    logger.error(`Firmware ${FW_VERSION}: calibration géométrique non validée — exécution bloquée.`);
+    set_status('CALIBRATION NON VALIDÉE');
+    if (launchButton) {
+      launchButton.disabled = true;
+      launchButton.textContent = 'FIRMWARE NON VALIDÉ';
+    }
+    return { ok: false, verdict: 'geometry not calibrated' };
   }
   await load_script('src/firmware/impl.js');
   await load_script('src/webkit/arw.js');
@@ -152,9 +168,11 @@ function show_firmware(fw, supported) {
   try {
     const el = document.getElementById('fw-detect');
     if (!el) return;
-    el.textContent = `FIRMWARE ${fw} · ${supported ? 'SUPPORTÉ' : 'NON SUPPORTÉ'}`;
+    el.textContent = supported
+      ? `FIRMWARE ${fw} · FICHIERS PRÉSENTS, VALIDATION REQUISE`
+      : `FIRMWARE ${fw} · NON PRIS EN CHARGE`;
     el.classList.remove('fw-ok', 'fw-bad');
-    el.classList.add(supported ? 'fw-ok' : 'fw-bad');
+    el.classList.add('fw-bad');
     el.hidden = false;
   } catch (ignore) {}
 }
