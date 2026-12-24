@@ -29,3 +29,16 @@ body{color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;font-size:14
 footer{padding-top:25px;text-align:center;color:#657386;font-size:9px;font-weight:750;letter-spacing:.14em}
 @media(max-width:520px){.host{width:calc(100% - 24px);padding-top:25px}.heading{padding-bottom:22px}.heading h1{font-size:28px}.heading p{font-size:10px}.run-area{margin-top:17px;padding:24px 15px 21px}.results-heading{padding:11px 12px;font-size:8px}#log-output{padding:12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+.payload-menu{margin:16px 0 0;padding:20px;border:1px solid #2a3b50;border-radius:9px;background:linear-gradient(155deg,#111b29,#0c1119);box-shadow:0 12px 32px #0003}
+.payload-heading{text-align:center;margin-bottom:15px}
+.payload-heading h2{margin:0;font-size:14px;letter-spacing:.14em}
+.payload-heading p{margin:7px 0 0;color:var(--muted);font-size:11px}
+.payload-list{display:grid;gap:9px}
+.payload-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #29394b;border-radius:7px;background:#0c131d}
+.payload-card h3{margin:0;font-size:13px;font-weight:800}
+.payload-card p{margin:5px 0 0;color:#8996a7;font-size:10px}
+.payload-card button{min-width:92px;padding:9px 12px;border:1px solid #43536a;border-radius:5px;background:#1a2635;color:#aebed0;font-size:9px;font-weight:850;letter-spacing:.08em;cursor:not-allowed;opacity:.62}
+.payload-note{margin:12px 0 0;text-align:center;color:#d6b879;font-size:10px}
+@media(max-width:420px){.payload-menu{padding:15px}.payload-card{align-items:flex-start}.payload-card button{min-width:78px}}
