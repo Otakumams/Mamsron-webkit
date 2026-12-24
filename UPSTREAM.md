@@ -18,6 +18,6 @@ Mamsron-webkit utilise le dépôt [BreadJS/elnino](https://github.com/BreadJS/el
 
 ## État de la comparaison
 
-La comparaison de l'arborescence montre que plusieurs modules partagés sous `src/` ont exactement les mêmes empreintes Git que ceux d'ElNino. Les principales différences se trouvent dans l'interface, le point d'entrée Mamsron et certaines données firmware. Les fichiers firmware divergents doivent être examinés individuellement avant synchronisation.
+La comparaison de l'arborescence montre que plusieurs modules partagés sous `src/` ont exactement les mêmes empreintes Git que ceux d'ElNino. Les principales différences se trouvent dans l'interface, le point d'entrée Mamsron et certaines données firmware. Les offsets 14.00, 14.20, 14.22 et 14.23 ainsi que les calibrations 14.20, 14.22 et 14.23 ont été synchronisés depuis ElNino. Le firmware 14.00 est marqué non validé dans les offsets amont et reste donc bloqué par le contrôle local. Les autres fichiers firmware divergents doivent être examinés individuellement avant synchronisation.
 
 Ce document identifie la provenance du code ; il ne certifie pas le fonctionnement sur console.
