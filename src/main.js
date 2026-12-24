@@ -105,14 +105,14 @@ async function main() {
     return { ok: false, verdict: 'unsupported firmware' };
   }
 
-  logger.info(`Detected PS5 firmware ${FW_VERSION} — supported.`);
+  logger.info(`Firmware ${FW_VERSION}: fichiers présents ; vérification de la calibration.`);
 
   await load_script(`src/firmware/offsets/${FW_VERSION}.js`);
   if (typeof OFFSETS === 'undefined' || OFFSETS.firmware !== FW_VERSION) {
     throw new Error(`Offsets do not match firmware ${FW_VERSION}`);
   }
   if (OFFSETS.calibrated !== true) {
-    logger.error(`Firmware ${FW_VERSION}: offsets non calibrés — exécution bloquée.`);
+    logger.info(`Firmware ${FW_VERSION}: offsets non calibrés — exécution bloquée.`);
     set_status('OFFSETS NON VALIDÉS');
     if (launchButton) {
       launchButton.disabled = true;
@@ -125,7 +125,7 @@ async function main() {
     throw new Error(`Calibration does not match firmware ${FW_VERSION}`);
   }
   if (!GEOMETRY.calibrated) {
-    logger.error(`Firmware ${FW_VERSION}: calibration géométrique non validée — exécution bloquée.`);
+    logger.info(`Firmware ${FW_VERSION}: calibration géométrique non validée — exécution bloquée.`);
     set_status('CALIBRATION NON VALIDÉE');
     if (launchButton) {
       launchButton.disabled = true;
