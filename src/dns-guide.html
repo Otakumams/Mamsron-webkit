@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0f">
+<title>Configuration DNS — ELNINO</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.guide{margin:34px 0;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#151d2a,#0e131c)}
+.guide h2{font-size:25px;margin:0 0 12px}.guide h3{font-size:14px;margin:24px 0 8px;color:var(--cyan)}
+.guide p,.guide li{color:#b7c3d3;font-size:13px;line-height:1.7}.guide ol{padding-left:21px}
+.guide code{display:block;overflow-wrap:anywhere;padding:12px;margin:10px 0;background:#080d14;border:1px solid var(--line);border-radius:8px;color:#8bc8ff;font-size:12px}
+.notice{padding:13px;border:1px solid #8b7134;border-radius:9px;background:#302817;color:#f1d58b;font-size:12px;line-height:1.6}
+.guide-link{display:inline-block;margin-top:18px;padding:12px 16px;border:1px solid #34577e;border-radius:8px;color:#9bcfff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em}
+.back{display:inline-block;margin-top:18px;color:#9bcfff;text-decoration:none;font-size:12px}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="brand"><div class="mark">E<span>.</span></div><div><h1>ELNINO</h1><p>CONFIGURATION DU GUIDE PS5</p></div></header>
+<section class="guide">
+<p class="eyebrow">MOTOSQUID KRAKEN · FIRMWARE 14.00 / 14.10</p>
+<h2>Configurer le DNS de ta PS5</h2>
+<p>Le DNS utilisé par le guide Kraken est fourni par <strong>host.py</strong> sur un ordinateur connecté au même réseau que la PS5. GitHub Pages héberge cette page d’aide, mais ne remplace pas ce serveur.</p>
+<div class="notice"><strong>Important :</strong> ne saisis pas une adresse DNS publique au hasard. Pour cette méthode, le DNS primaire doit être l’adresse IP locale de ton ordinateur.</div>
+
+<h3>1. Préparer le PC Windows</h3>
+<ol>
+<li>Télécharge le projet officiel Kraken et décompresse-le sur ton PC.</li>
+<li>Installe Python 3 si nécessaire.</li>
+<li>Connecte le PC et la PS5 au même réseau local (Wi-Fi ou Ethernet).</li>
+<li>Repère l’adresse IPv4 du PC avec la commande <strong>ipconfig</strong> dans l’invite de commandes.</li>
+</ol>
+
+<h3>2. Démarrer le serveur Kraken</h3>
+<p>Ouvre PowerShell dans le dossier du projet qui contient <strong>host.py</strong>, puis lance la commande ci-dessous en remplaçant les deux valeurs entre chevrons. L’adresse PS5 est facultative.</p>
+<code>py host.py --ip &lt;IP_LOCALE_DU_PC&gt; --ps5 &lt;IP_LOCALE_DE_LA_PS5&gt; --auto-jailbreak --auto-hen-on-success</code>
+<p>Laisse la fenêtre PowerShell ouverte. Autorise Python sur le réseau privé si le pare-feu Windows le demande. Le projet utilise UDP 53 pour le DNS et TCP 443 pour la page HTTPS.</p>
+
+<h3>3. Régler le DNS sur la PS5</h3>
+<ol>
+<li>Va dans <strong>Paramètres → Réseau → Paramètres → Configurer la connexion Internet</strong>.</li>
+<li>Sélectionne ton réseau, ouvre <strong>Paramètres avancés</strong>.</li>
+<li>Choisis <strong>Paramètres DNS → Manuel</strong>.</li>
+<li>DNS primaire : saisis l’adresse IPv4 locale de ton PC.</li>
+<li>DNS secondaire : <strong>0.0.0.0</strong> ou laisse le champ vide si la console l’autorise.</li>
+<li>Enregistre les paramètres.</li>
+</ol>
+
+<h3>4. Ouvrir le Guide utilisateur</h3>
+<p>Sur la PS5, ouvre <strong>Paramètres → Guide et astuces, santé et sécurité et autres informations → Guide utilisateur</strong>. Accepte l’avertissement du certificat auto-signé si la console le présente. Suis ensuite les étapes affichées par le lanceur Kraken : <strong>Jailbreak</strong>, puis <strong>Load HEN</strong>.</p>
+
+<h3>Après utilisation</h3>
+<p>Une fois HEN chargé, remets les paramètres DNS de la PS5 sur <strong>Automatique</strong> pour retrouver l’accès Internet normal.</p>
+<a class="guide-link" href="https://github.com/MotoSquid/PS5-Kraken-Jailbreak">OUVRIR LE GUIDE OFFICIEL MOTOSQUID</a>
+<br><a class="back" href="../index.html">← Retour à ELNINO</a>
+</section>
+<footer>ELNINO COMMUNITY BUILD <span>·</span> MAMSRON</footer>
+</main>
+</body>
+</html>
