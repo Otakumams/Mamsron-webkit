@@ -1,11 +1,4 @@
-// Supported PS5 firmware versions for ElNino.
-//
-// Edit this list to add or remove firmwares. Each entry must be the
-// dotted version string exactly as detected from the console user-agent
-// (major.minor, minor as two hex digits) — e.g. '14.22', '14.23'.
-//
-// For a firmware to actually run, matching offset and calibration files
-// must also exist:
-//   src/firmware/offsets/<version>.js
-//   src/firmware/calibration/<version>.js
-const SUPPORTED_FIRMWARES = ['14.00', '14.10', '14.20', '14.22', '14.23'];
+// Firmware entries here mean the matching offset and calibration files exist.
+// They do NOT certify that the exploit chain is stable or calibrated.
+// main.js performs a second validation gate before allowing execution.
+const SUPPORTED_FIRMWARES = ['14.00'];
