@@ -5,7 +5,7 @@ body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellips
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #34577e;border-radius:11px;background:#14243a;font-size:25px;font-weight:900;letter-spacing:-3px}.mark span{color:var(--cyan)}
 .brand h1{margin:0;font-size:17px;letter-spacing:.2em}.brand p{margin:3px 0 0;color:#72849d;font-size:8px;font-weight:800;letter-spacing:.17em}
-.launcher{margin:62px 0 28px;padding:34px 28px 28px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#151d2a,#0e131c 72%);box-shadow:0 24px 80px #0006}
+.launcher{margin:62px 0 18px;padding:34px 28px 28px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#151d2a,#0e131c 72%);box-shadow:0 24px 80px #0006}
 .console-icon{width:62px;height:62px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid #35699c;border-radius:18px;background:#122945;box-shadow:0 0 38px #328cff24}
 .console-icon span{width:23px;height:23px;border:2px solid #8bc8ff;border-radius:50%;box-shadow:0 0 15px #4d9cff}
 .eyebrow{margin:0 0 8px;color:var(--cyan);font-size:9px;font-weight:800;letter-spacing:.2em}
@@ -14,6 +14,8 @@ h2{margin:0;font-size:clamp(25px,6vw,34px);letter-spacing:-.04em}
 .firmware{margin:0 0 16px;font-size:11px;font-weight:700}.fw-ok{color:#72dfb1}.fw-bad{color:#ff8492}
 #launch-button{width:100%;min-height:54px;border:0;border-radius:9px;background:linear-gradient(100deg,#2879df,#37b9d4);color:white;font-size:12px;font-weight:900;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 28px #238de044}
 #launch-button:disabled{opacity:.65;cursor:wait}
+.dns-guide-link{display:block;margin:0 0 28px;padding:14px;border:1px solid #34577e;border-radius:9px;background:#101b29;color:#9bcfff;text-align:center;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.1em}
+.dns-guide-link:focus,.dns-guide-link:hover{border-color:var(--cyan);color:#fff}
 .status{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:17px;color:#91a0b3;font-size:9px;font-weight:800;letter-spacing:.13em}
 #status-dot{width:7px;height:7px;border-radius:50%;background:#718096}
 .output{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#090d13}
