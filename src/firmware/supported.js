@@ -1,4 +1,4 @@
-// Firmware entries here mean the matching offset and calibration files exist.
-// They do NOT certify that the exploit chain is stable or calibrated.
-// main.js performs a second validation gate before allowing execution.
-const SUPPORTED_FIRMWARES = ['14.00'];
+// Firmware declared by the ElNino chain and represented in this repository.
+// Listing a version enables detection only; main.js still requires matching,
+// verified offsets and calibration before it allows execution.
+const SUPPORTED_FIRMWARES = ['14.00', '14.10', '14.20', '14.22', '14.23'];
