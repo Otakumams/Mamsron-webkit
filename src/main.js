@@ -169,10 +169,10 @@ function show_firmware(fw, supported) {
     const el = document.getElementById('fw-detect');
     if (!el) return;
     el.textContent = supported
-      ? `FIRMWARE ${fw} · FICHIERS PRÉSENTS, VALIDATION REQUISE`
+      ? `FIRMWARE ${fw} · FICHIERS PRÉSENTS, VÉRIFICATION EN COURS`
       : `FIRMWARE ${fw} · NON PRIS EN CHARGE`;
     el.classList.remove('fw-ok', 'fw-bad');
-    el.classList.add('fw-bad');
+    el.classList.add(supported ? 'fw-ok' : 'fw-bad');
     el.hidden = false;
   } catch (ignore) {}
 }
