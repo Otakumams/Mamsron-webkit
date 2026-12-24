@@ -3,36 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a0f">
-<title>MAMSRON — PS5 Jailbreak</title>
-<link rel="stylesheet" href="styles.css?v=7">
+<meta name="theme-color" content="#050608">
+<title>MAMSRON — PS5</title>
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <main class="app">
   <header class="brand">
     <div class="mark">M<span>.</span></div>
-    <div><h1>MAMSRON</h1><p>PS5 WEBKIT JAILBREAK</p></div>
+    <div class="brand-copy"><h1>MAMSRON</h1><p>PS5 WEBKIT</p></div>
   </header>
 
-  <section class="launcher">
-    <div class="console-icon" aria-hidden="true"><span></span></div>
+  <section class="launcher" aria-label="Lancement">
+    <div class="ps-mark" aria-hidden="true">PS5</div>
     <p class="eyebrow">PLAYSTATION 5</p>
-    <h2>Prêt à démarrer</h2>
-    <p class="description">Connecte-toi depuis le navigateur de ta PS5, puis lance le processus.</p>
+    <h2>Jailbreak</h2>
+    <p class="description">Appuie sur le bouton pour démarrer.</p>
     <p id="fw-detect" class="firmware" aria-live="polite" hidden></p>
-    <button id="launch-button" type="button">LAUNCH JAILBREAK</button>
+    <button id="launch-button" type="button">DÉMARRER</button>
     <div class="status"><span id="status-dot"></span><span id="status-text">EN ATTENTE</span></div>
   </section>
 
-  <a class="dns-guide-link" href="src/dns-guide.html">CONFIGURATION DNS · GUIDE UTILISATEUR</a>
+  <a class="dns-guide-link" href="src/dns-guide.html">GUIDE DNS</a>
 
-  <section class="output" aria-label="Journaux d'exécution">
-    <div class="output-head"><span>JOURNAL D’EXÉCUTION</span><span id="log-count">LIVE</span></div>
+  <details class="output">
+    <summary><span>JOURNAL</span><span class="summary-state">Afficher</span></summary>
     <div id="log-output"><div class="welcome">En attente du lancement…</div><pre id="console"></pre></div>
-  </section>
+  </details>
+
   <p id="success-banner" class="success-banner" role="status" hidden></p>
   <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>
-  <footer>MAMSRON COMMUNITY BUILD</footer>
+  <footer>MAMSRON</footer>
 </main>
 <script>
 (function () {
@@ -45,22 +46,6 @@
     document.body.appendChild(fallback);
   };
   document.body.appendChild(script);
-})();
-</script>
-<script>
-(function () {
-  const badge = document.getElementById('fw-detect');
-  if (!badge) return;
-  const match = /PlayStation\s+(\d+)[/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
-  if (!match || Number.parseInt(match[1], 10) !== 5) return;
-  const major = Number.parseInt(match[2], 10);
-  const minor = Number.parseInt(match[3], 16);
-  const firmware = major + '.' + minor.toString(16).padStart(2, '0');
-  const supported = ['14.00', '14.10', '14.20', '14.22', '14.23'].includes(firmware);
-  badge.textContent = 'FIRMWARE ' + firmware + ' · ' + (supported ? 'SUPPORTÉ' : 'NON SUPPORTÉ');
-  badge.classList.remove('fw-ok', 'fw-bad');
-  badge.classList.add(supported ? 'fw-ok' : 'fw-bad');
-  badge.hidden = false;
 })();
 </script>
 </body>
