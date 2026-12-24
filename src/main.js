@@ -77,6 +77,8 @@ function load_script(src) {
 //#endregion
 
 //#region Bootstrap
+let jailbreakSucceeded = false;
+
 async function main() {
   await load_script('src/core.js');
   logger.init();
@@ -157,8 +159,10 @@ async function main() {
     return;
   }
 
+  jailbreakSucceeded = true;
   show_success();
   logger.info(`pid = ${result.verdict}`);
+  return result;
 }
 //#endregion
 
@@ -207,6 +211,12 @@ function show_success() {
 const launchButton = document.getElementById('launch-button');
 if (launchButton) {
   launchButton.addEventListener('click', async () => {
+    if (jailbreakSucceeded) {
+      set_status('JAILBREAK DÉJÀ PASSÉ');
+      launchButton.textContent = 'JAILBREAK DÉJÀ PASSÉ';
+      launchButton.disabled = true;
+      return;
+    }
     launchButton.disabled = true;
     launchButton.textContent = 'JAILBREAK EN COURS…';
     set_status('INITIALISATION');
