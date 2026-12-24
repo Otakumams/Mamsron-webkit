@@ -24,6 +24,12 @@
     <div class="status"><span id="status-dot"></span><span id="status-text">EN ATTENTE</span></div>
   </section>
 
+  <section class="compatibility" aria-live="polite">
+    <div class="compatibility-head"><span>COMPATIBILITÉ DU SYSTÈME</span><span id="compat-status">VÉRIFICATION…</span></div>
+    <p id="compat-version">Ouvre cette page depuis le navigateur de ta PS5 pour détecter le firmware.</p>
+    <p class="compat-note">Firmwares déclarés compatibles : 14.00, 14.10, 14.20, 14.22 et 14.23.</p>
+  </section>
+
   <a class="dns-guide-link" href="src/dns-guide.html">CONFIGURATION DNS · GUIDE UTILISATEUR</a>
 
   <section class="output" aria-label="Journaux d'exécution">
@@ -45,6 +51,38 @@
     document.body.appendChild(fallback);
   };
   document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const status = document.getElementById('compat-status');
+  const versionText = document.getElementById('compat-version');
+  const supported = ['14.00', '14.10', '14.20', '14.22', '14.23'];
+  const match = /PlayStation\\s+(\\d+)[/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent);
+  if (!match) {
+    status.textContent = 'NON DÉTECTÉ';
+    versionText.textContent = 'Console non détectée. Ouvre cette page avec le navigateur de ta PS5.';
+    return;
+  }
+  const consoleType = Number.parseInt(match[1], 10);
+  const major = Number.parseInt(match[2], 10);
+  const minor = Number.parseInt(match[3], 16);
+  const firmware = major + '.' + minor.toString(16).padStart(2, '0');
+  if (consoleType !== 5) {
+    status.textContent = 'NON COMPATIBLE';
+    versionText.textContent = 'PS' + consoleType + ' détectée — ce launcher est prévu pour PS5.';
+    return;
+  }
+  versionText.textContent = 'PS5 détectée · Firmware ' + firmware;
+  if (supported.includes(firmware)) {
+    status.textContent = 'FIRMWARE SUPPORTÉ';
+    status.className = 'compat-ok';
+    versionText.textContent += ' — déclaré compatible par MAMSRON.';
+  } else {
+    status.textContent = 'NON RÉPERTORIÉ';
+    status.className = 'compat-bad';
+    versionText.textContent += ' — firmware absent de la liste de compatibilité.';
+  }
 })();
 </script>
 </body>
