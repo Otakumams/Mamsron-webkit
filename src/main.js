@@ -145,7 +145,7 @@ function show_firmware(fw, supported) {
   try {
     const el = document.getElementById('fw-detect');
     if (!el) return;
-    el.textContent = `PS5 firmware ${fw} — ${supported ? 'supported' : 'not supported'}`;
+    el.textContent = `FIRMWARE ${fw} · ${supported ? 'SUPPORTÉ' : 'NON SUPPORTÉ'}`;
     el.classList.remove('fw-ok', 'fw-bad');
     el.classList.add(supported ? 'fw-ok' : 'fw-bad');
     el.hidden = false;
