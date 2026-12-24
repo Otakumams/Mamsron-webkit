@@ -39,9 +39,15 @@
   const script = document.createElement('script');
   script.src = 'src/main.js?v=' + Date.now();
   script.onerror = function () {
-    const fallback = document.createElement('script');
-    fallback.src = 'https://breadjs.github.io/elnino/src/main.js?v=' + Date.now();
-    document.body.appendChild(fallback);
+    const status = document.getElementById('status-text');
+    const output = document.getElementById('console');
+    if (status) status.textContent = 'ERREUR DE CHARGEMENT';
+    if (output) output.textContent = 'Impossible de charger src/main.js depuis cet hébergement. Aucun code externe ne sera chargé automatiquement.';
+    const button = document.getElementById('launch-button');
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'CHARGEMENT IMPOSSIBLE';
+    }
   };
   document.body.appendChild(script);
 })();
