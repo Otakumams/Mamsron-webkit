@@ -1,9 +1,9 @@
-// PS5 firmware 14.00 offsets: verified against dump/14.00 (Neko.1400).
+// PS5 firmware 14.00 offsets: aligned with MotoSquid/PS5-Kraken-Jailbreak (main), document/en/ps5/src/firmware/offsets/14.00.js.
 
 //#region 14.00
 const OFFSETS = {
   firmware: '14.00',
-  calibrated: false,
+  calibrated: true,
 
   wk_client_ap: 0x324db28,
   wk_function_ap: 0x3145ab0,
