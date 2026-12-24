@@ -212,8 +212,8 @@ const launchButton = document.getElementById('launch-button');
 if (launchButton) {
   launchButton.addEventListener('click', async () => {
     if (jailbreakSucceeded) {
-      set_status('JAILBREAK DÉJÀ PASSÉ');
-      launchButton.textContent = 'JAILBREAK DÉJÀ PASSÉ';
+      set_status('JAILBREAK EN COURS');
+      launchButton.textContent = 'JAILBREAK EN COURS';
       launchButton.disabled = true;
       return;
     }
