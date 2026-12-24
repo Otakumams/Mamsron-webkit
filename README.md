@@ -4,25 +4,25 @@
 
 ## Compatibilité des firmwares
 
-Le projet s’appuie notamment sur la chaîne WebKit **ElNino**, développée par **BreadJS, Ascend et GK1899**. Le dépôt officiel d’ElNino annonce la prise en charge des firmwares suivants :
+Mamsron-webkit intègre les données de firmware de la chaîne WebKit **ElNino**, développée par **BreadJS, Ascend et GK1899**. ElNino annonce la prise en charge des versions suivantes :
 
-| Firmware | Compatibilité annoncée par ElNino |
-|:---:|:---:|
-| **14.00** | 🟢 Supporté |
-| **14.10** | 🟢 Supporté |
-| **14.20** | 🟢 Supporté |
-| **14.22** | 🟢 Supporté |
-| **14.23** | 🟢 Supporté |
+| Firmware | Statut annoncé par ElNino | Contrôle local Mamsron |
+|:---:|:---:|:---:|
+| **14.00** | Supporté | Données marquées calibrées |
+| **14.10** | Supporté | Exécution bloquée : offsets non calibrés |
+| **14.20** | Supporté | Offsets et calibration marqués calibrés |
+| **14.22** | Supporté | Exécution bloquée : données candidates non calibrées |
+| **14.23** | Supporté | Exécution bloquée : données candidates non calibrées |
 
 **Référence :** [Dépôt officiel ElNino](https://github.com/BreadJS/elnino).
 
-Cette compatibilité concerne ElNino. Elle ne constitue pas une validation automatique de l’intégration ni de la chaîne d’exécution propre à Mamsron-webkit.
+La compatibilité annoncée par ElNino ne constitue pas une validation automatique de l’intégration Mamsron-webkit. Le contrôle local exige des offsets et une calibration correspondants marqués comme vérifiés avant d’autoriser le lancement. La présence des fichiers ne garantit pas à elle seule la réussite de la chaîne.
 
 ## État du développement
 
-Mamsron-webkit reste en phase expérimentale. Les fichiers d’offsets, les paramètres de calibration et les composants d’exécution doivent être vérifiés séparément.
+Mamsron-webkit reste en phase expérimentale. Les firmwares détectés, les données importées et les exécutions effectivement validées sont des états distincts.
 
-La présence de fichiers pour un firmware ne signifie pas que l’ensemble de la chaîne fonctionne correctement. Aucun firmware n’est déclaré stable ou entièrement validé par Mamsron-webkit à ce stade.
+Aucun firmware n’est déclaré stable ou entièrement validé par Mamsron-webkit à ce stade.
 
 ## Accès à l’hébergement
 
@@ -30,7 +30,7 @@ Ouvrez directement l’adresse GitHub Pages de votre dépôt depuis le navigateu
 
 L’accès direct à cette page hébergée sur GitHub Pages ne nécessite pas de DNS tiers.
 
-En cas d’échec du chargement d’une ressource locale, le site doit afficher une erreur plutôt que charger automatiquement du code depuis un autre hébergeur.
+En cas d’échec du chargement d’une ressource locale, le site affiche une erreur plutôt que de charger automatiquement du code depuis un autre hébergeur.
 
 ## Sécurité et précautions
 
