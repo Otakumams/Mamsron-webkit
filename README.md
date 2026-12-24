@@ -1,52 +1,55 @@
 # Mamsron-webkit
 
-**Mamsron-webkit** est un projet expérimental d’hébergement et de développement d’une interface WebKit destinée à la PlayStation 5.
+**Mamsron** est un projet indépendant d'hébergement expérimental PS5. Son intégration technique suit désormais la chaîne **ElNino** de BreadJS, Ascend et GK1899. Le dépôt Mamsron reste le projet principal ; le dépôt ElNino est utilisé comme référence amont. Aucun changement n'est effectué dans le dépôt original ElNino.
 
-## Compatibilité des firmwares
+## Base technique
 
-Mamsron-webkit intègre les données de firmware de la chaîne WebKit **ElNino**, développée par **BreadJS, Ascend et GK1899**. ElNino annonce la prise en charge des versions suivantes :
+- Projet Mamsron : interface, configuration et adaptations propres à ce dépôt.
+- Référence amont : [BreadJS/elnino](https://github.com/BreadJS/elnino).
+- Les modules partagés déjà identiques à l'amont sont conservés sans duplication inutile.
+- Les modifications spécifiques à Mamsron (lancement depuis le bouton, affichage français et contrôles de validation) restent distinctes.
+- Le projet Kraken n'est pas utilisé comme base.
 
-| Firmware | Statut annoncé par ElNino | Contrôle local Mamsron |
-|:---:|:---:|:---:|
-| **14.00** | Supporté | Données marquées calibrées |
-| **14.10** | Supporté | Exécution bloquée : offsets non calibrés |
-| **14.20** | Supporté | Offsets et calibration marqués calibrés |
-| **14.22** | Supporté | Exécution bloquée : données candidates non calibrées |
-| **14.23** | Supporté | Exécution bloquée : données candidates non calibrées |
+## Firmwares
 
-**Référence :** [Dépôt officiel ElNino](https://github.com/BreadJS/elnino).
+La liste de détection reprend les versions annoncées par ElNino : **14.00, 14.10, 14.20, 14.22 et 14.23**. La détection d'une version ne signifie pas que ses données locales sont validées.
 
-La compatibilité annoncée par ElNino ne constitue pas une validation automatique de l’intégration Mamsron-webkit. Le contrôle local exige des offsets et une calibration correspondants marqués comme vérifiés avant d’autoriser le lancement. La présence des fichiers ne garantit pas à elle seule la réussite de la chaîne.
+| Firmware | État des données locales Mamsron |
+|:---:|:---|
+| **14.00** | Offsets et calibration marqués validés dans ce dépôt |
+| **14.10** | Exécution bloquée : données non validées |
+| **14.20** | Offsets et calibration marqués validés dans ce dépôt |
+| **14.22** | Exécution bloquée : données candidates non validées |
+| **14.23** | Exécution bloquée : données candidates non validées |
 
-## État du développement
+Le contrôle de lancement exige des fichiers correspondant exactement au firmware détecté et des indicateurs de validation positifs. Les statuts du tableau décrivent les métadonnées du dépôt, pas une garantie de réussite sur chaque console. Les tests réels restent nécessaires.
 
-Mamsron-webkit reste en phase expérimentale. Les firmwares détectés, les données importées et les exécutions effectivement validées sont des états distincts.
+## Interface et lancement
 
-Aucun firmware n’est déclaré stable ou entièrement validé par Mamsron-webkit à ce stade.
+- L'interface porte le nom **Mamsron**.
+- Le lancement se fait avec le bouton de la page.
+- Les journaux d'exécution sont affichés dans la zone Logs.
+- Le menu **Payload** reste visible avant le jailbreak ; les actions de payload ne sont pas déclarées opérationnelles tant que le chargeur ELF et les fichiers requis ne sont pas intégrés et vérifiés.
+- Une page web statique ne peut pas, à elle seule, déclencher une notification système native PS5.
 
-## Accès à l’hébergement
+## Hébergement
 
-Ouvrez directement l’adresse GitHub Pages de votre dépôt depuis le navigateur de la PlayStation 5.
+Le dépôt est prévu pour GitHub Pages. Ouvrir la page publiée depuis le navigateur de la PS5. Le chargement des dépendances doit rester cohérent avec l'origine de la page ; ne pas ajouter de fallback externe non vérifié.
 
-L’accès direct à cette page hébergée sur GitHub Pages ne nécessite pas de DNS tiers.
+## Précautions
 
-En cas d’échec du chargement d’une ressource locale, le site affiche une erreur plutôt que de charger automatiquement du code depuis un autre hébergeur.
+Ce projet est expérimental. Un firmware détecté comme pris en charge par l'amont n'est pas automatiquement validé par Mamsron. Sauvegardez les données importantes et vérifiez chaque composant avant les essais. Des erreurs, blocages ou redémarrages inattendus restent possibles.
 
-## Sécurité et précautions
+## Crédits et attribution
 
-- La détection d’un firmware compatible ne garantit pas la réussite du jailbreak.
-- Effectuez les tests uniquement après avoir sauvegardé vos données importantes.
-- Un blocage, un kernel panic ou un redémarrage inattendu reste possible avec une chaîne expérimentale.
-- Vérifiez la provenance et la compatibilité des composants avant leur utilisation.
+- **BreadJS, Ascend et GK1899** — projet amont ElNino et chaîne technique.
+- **SSN (Jaden Miller)** — contribution userland R/W, créditée par ElNino.
+- **TFujiwara** et **discodrew** — crédits repris du projet amont.
+- **UnknownLabs community** — remerciements repris du projet amont.
+- **n13ldo** — correctifs 14.00 mentionnés dans les crédits de pull request d'ElNino.
 
-## Crédits et attributions
-
-Merci aux développeurs et contributeurs des projets d’origine, notamment **BreadJS, Ascend et GK1899** pour ElNino.
-
-Les crédits, licences et attributions des composants utilisés doivent être conservés dans les fichiers sources correspondants.
+Consulter le dépôt amont et conserver ses licences, crédits et notices pour tout composant réutilisé.
 
 ---
 
-**Mamsron-webkit — Experimental PlayStation 5 WebKit Project.**
-
-*Projet indépendant consacré au développement, à l’intégration et aux tests expérimentaux.*
+**Mamsron-webkit — projet indépendant et expérimental.**
