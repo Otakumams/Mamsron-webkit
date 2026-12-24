@@ -50,3 +50,9 @@ footer{padding-top:25px;text-align:center;color:#657386;font-size:9px;font-weigh
 .payload-card button{min-width:92px;padding:9px 12px;border:1px solid #43536a;border-radius:5px;background:#1a2635;color:#aebed0;font-size:9px;font-weight:850;letter-spacing:.08em;cursor:not-allowed;opacity:.62}
 .payload-note{margin:12px 0 0;text-align:center;color:#d6b879;font-size:10px}
 @media(max-width:420px){.payload-menu{padding:15px}.payload-card{align-items:flex-start}.payload-card button{min-width:78px}}
+
+/* Compact PAYLOAD dropdown: hidden until the toggle is pressed. */
+.payload-menu[hidden]{display:none!important}
+.payload-menu:not([hidden]){display:grid;width:min(270px,calc(100vw - 48px));margin:8px auto 0;padding:8px;gap:6px;border:1px solid #304258;border-radius:7px;background:#101823;box-shadow:0 10px 24px #0008}
+.payload-item{padding:10px 11px;border-radius:5px;background:#151f2c;font-size:10px}
+.payload-note{display:none!important}
