@@ -175,6 +175,22 @@ function show_success() {
 }
 //#endregion
 
+// Détection du firmware dès l'ouverture, sans lancer l'exploit.
+(function detect_firmware_on_load() {
+  const el = document.getElementById('fw-detect');
+  if (!el) return;
+  const match = /PlayStation\s+(\d+)[/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+  if (!match || Number.parseInt(match[1], 10) !== 5) return;
+  const major = Number.parseInt(match[2], 10);
+  const minor = Number.parseInt(match[3], 16);
+  const fw = `${major}.${minor.toString(16).padStart(2, '0')}`;
+  const supported = ['14.00', '14.10', '14.20', '14.22', '14.23'].includes(fw);
+  el.textContent = `${fw} ${supported ? 'SUPPORTÉ' : 'NON SUPPORTÉ'}`;
+  el.classList.remove('fw-ok', 'fw-bad');
+  el.classList.add(supported ? 'fw-ok' : 'fw-bad');
+  el.hidden = false;
+})();
+
 const launchButton = document.getElementById('launch-button');
 if (launchButton) {
   launchButton.addEventListener('click', async () => {
