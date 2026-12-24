@@ -51,7 +51,7 @@
 (function () {
   const badge = document.getElementById('fw-detect');
   if (!badge) return;
-  const match = /PlayStation\\s+(\\d+)[/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent);
+  const match = /PlayStation\s+(\d+)[/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
   if (!match || Number.parseInt(match[1], 10) !== 5) return;
   const major = Number.parseInt(match[2], 10);
   const minor = Number.parseInt(match[3], 16);
