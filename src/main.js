@@ -195,7 +195,9 @@ function show_success() {
         '\uD83C\uDFC4 <strong>Jailbreak complete!</strong> Mamsron rode the wave all the way in &mdash; your PS5 is yours now. Go have some fun. \uD83E\uDD19';
       el.hidden = false;
     }
-    set_status('Jailbroken');
+    const payloadMenu = document.getElementById('payload-menu');
+    if (payloadMenu) payloadMenu.hidden = false;
+    set_status('Jailbreak confirmé');
   } catch (ignore) {}
 }
 //#endregion
