@@ -199,12 +199,26 @@ function show_success() {
         '\uD83C\uDFC4 <strong>Jailbreak complete!</strong> Mamsron rode the wave all the way in &mdash; your PS5 is yours now. Go have some fun. \uD83E\uDD19';
       el.hidden = false;
     }
-    const payloadMenu = document.getElementById('payload-menu');
-    if (payloadMenu) payloadMenu.hidden = false;
+    const payloadButtons = document.querySelectorAll('.payload-item');
+    payloadButtons.forEach((button) => { button.disabled = true; });
+    const payloadStatus = document.getElementById('payload-loader-status');
+    if (payloadStatus) payloadStatus.textContent = 'Jailbreak réussi. Les payloads attendent encore le chargeur ELF et les fichiers sur cet hébergement.';
     set_status('Jailbreak confirmé');
   } catch (ignore) {}
 }
 //#endregion
+
+// Payload dropdown: visible before jailbreak, but never executable until the
+// native ELF loader and the matching payload assets are integrated.
+const payloadToggle = document.getElementById('payload-toggle');
+const payloadMenu = document.getElementById('payload-menu');
+if (payloadToggle && payloadMenu) {
+  payloadToggle.addEventListener('click', () => {
+    const opening = payloadMenu.hidden;
+    payloadMenu.hidden = !opening;
+    payloadToggle.setAttribute('aria-expanded', String(opening));
+  });
+}
 
 // Firmware detection is performed once by main() using the parsed console version.
 
