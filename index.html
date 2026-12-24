@@ -3,52 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a0e">
-<title>MAMSRON HOST — PS5 14.00</title>
-<link rel="stylesheet" href="styles.css?v=9">
+<meta name="theme-color" content="#080808">
+<title>Mamsron PS5 Host</title>
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
-<main class="app">
-  <header class="topbar">
-    <div class="brand"><div class="mark">M</div><div><h1>MAMSRON HOST</h1><p>PLAYSTATION 5 · WEBKIT</p></div></div>
-    <div class="top-status"><span class="status-light"></span> HOST LOCAL</div>
+<main class="host">
+  <header class="heading">
+    <h1>Mamsron</h1>
+    <p>PlayStation 5 WebKit &amp; Kernel Exploit Host</p>
   </header>
 
-  <section class="status-panel">
-    <div class="section-title">STATUS</div>
-    <div class="status-grid">
-      <div class="status-cell"><span>CONSOLE</span><strong>PLAYSTATION 5</strong></div>
-      <div class="status-cell"><span>FIRMWARE DÉTECTÉ</span><strong id="fw-detect">EN ATTENTE</strong></div>
-      <div class="status-cell"><span>ÉTAT</span><strong id="status-text">PRÊT</strong></div>
-    </div>
+  <section class="run-area">
+    <h2>Mamsron Host</h2>
+    <p id="fw-detect" class="firmware" aria-live="polite" hidden></p>
+    <button id="launch-button" type="button">DÉMARRER L’EXÉCUTION</button>
+    <p class="state"><span class="dot"></span><span id="status-text">En attente</span></p>
   </section>
 
-  <section class="panel">
-    <div class="section-title">FIRMWARE GROUP</div>
-    <div class="firmware-row">
-      <div class="firmware-label"><strong>PS5 · 14.00</strong><span>Hôte Mamsron</span></div>
-      <span class="firmware-tag">14.00</span>
-    </div>
-    <button id="launch-button" type="button">LANCER LE JAILBREAK</button>
-    <p class="hint">Utilise le navigateur de ta PS5 pour lancer le processus.</p>
-  </section>
-
-  <section class="panel">
-    <div class="section-title">QUICK TOOLS</div>
-    <div class="tools-grid">
-      <a class="tool-button" href="src/dns-guide.html"><span class="tool-icon">DNS</span><span>Guide DNS</span></a>
-      <button class="tool-button" id="log-toggle" type="button"><span class="tool-icon">LOG</span><span>Journal d’exécution</span></button>
+  <section class="results" aria-label="Résultats d'exécution">
+    <div class="results-heading"><span>ÉTAPE</span><span>STATUT / RÉSULTAT</span></div>
+    <div id="log-output">
+      <div class="welcome">En attente du lancement…</div>
+      <pre id="console"></pre>
     </div>
   </section>
-
-  <details class="output" id="log-panel">
-    <summary><span>EXECUTION LOG</span><span class="summary-state">Afficher</span></summary>
-    <div id="log-output"><div class="welcome">En attente du lancement…</div><pre id="console"></pre></div>
-  </details>
 
   <p id="success-banner" class="success-banner" role="status" hidden></p>
   <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>
-  <footer>DESIGNED FOR MAMSRON · COMMUNITY HOST</footer>
+
+  <footer>Designed for Mamsron</footer>
 </main>
 <script>
 (function () {
@@ -60,14 +44,6 @@
     document.body.appendChild(fallback);
   };
   document.body.appendChild(script);
-})();
-(function () {
-  const toggle = document.getElementById('log-toggle');
-  const panel = document.getElementById('log-panel');
-  if (toggle && panel) toggle.addEventListener('click', function () {
-    panel.open = !panel.open;
-    if (panel.open) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
 })();
 </script>
 </body>
