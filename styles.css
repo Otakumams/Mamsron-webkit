@@ -64,8 +64,8 @@ body{
 .eyebrow{margin:0 0 9px;color:var(--cyan);font-size:9px;font-weight:850;letter-spacing:.22em}
 h2{margin:0;font-size:clamp(26px,5vw,35px);font-weight:760;letter-spacing:-.045em}
 .description{max-width:390px;margin:12px auto 23px;color:var(--muted);font-size:13px;line-height:1.7}
-.firmware{margin:0 0 15px;font-size:11px;font-weight:750}
-.fw-ok{color:var(--green)}.fw-bad{color:#ff8795}
+.firmware{display:table;margin:0 auto 16px;padding:8px 13px;border:1px solid #31516d;border-radius:999px;background:#102033;font-size:10px;font-weight:850;letter-spacing:.08em}
+.fw-ok{color:var(--green);border-color:#286b54;background:#102c25}.fw-bad{color:#ff8795;border-color:#874052;background:#321a22}
 #launch-button{
   width:100%;min-height:55px;padding:0 22px;border:1px solid #58b4ff55;border-radius:10px;
   background:linear-gradient(105deg,#2678df,#258fda 55%,#26a9c1);
