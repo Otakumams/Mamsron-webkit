@@ -58,7 +58,7 @@
   const status = document.getElementById('compat-status');
   const versionText = document.getElementById('compat-version');
   const supported = ['14.00', '14.10', '14.20', '14.22', '14.23'];
-  const match = /PlayStation\\s+(\\d+)[/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent);
+  const match = /PlayStation\s+(\d+)[/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
   if (!match) {
     status.textContent = 'NON DÉTECTÉ';
     versionText.textContent = 'Console non détectée. Ouvre cette page avec le navigateur de ta PS5.';
