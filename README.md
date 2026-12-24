@@ -16,7 +16,7 @@ La liste de détection reprend les versions annoncées par ElNino : **14.00, 14.
 
 | Firmware | État des données locales Mamsron |
 |:---:|:---|
-| **14.00** | Offsets et calibration marqués validés dans ce dépôt |
+| **14.00** | Exécution bloquée : offsets amont marqués non validés |
 | **14.10** | Exécution bloquée : données non validées |
 | **14.20** | Offsets et calibration marqués validés dans ce dépôt |
 | **14.22** | Exécution bloquée : données candidates non validées |
