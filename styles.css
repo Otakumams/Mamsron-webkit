@@ -25,3 +25,10 @@ h2{margin:0;font-size:clamp(25px,6vw,34px);letter-spacing:-.04em}
 .success-banner,.restart-banner{margin:12px 0 0;padding:12px;border-radius:8px;text-align:center;font-size:12px;font-weight:700}.success-banner{background:#12382c;border:1px solid #2c8b68;color:#79e5b5}.restart-banner{background:#3b1d27;border:1px solid #a94c61;color:#ff9aaa}
 footer{margin-top:auto;padding-top:22px;text-align:center;color:#536176;font-size:8px;font-weight:800;letter-spacing:.14em}footer span{padding:0 5px;color:#3c91c9}
 @media(max-width:480px){.app{padding-top:22px}.launcher{margin-top:42px;padding:29px 19px 23px}}
+.compatibility{margin:0 0 18px;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:#0d131d}
+.compatibility-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8190a4;font-size:8px;font-weight:900;letter-spacing:.13em}
+#compat-status{color:#a9b6c8;text-align:right}
+#compat-version{margin:12px 0 5px;color:var(--text);font-size:12px;font-weight:800}
+.compat-note{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+#compat-status.compat-ok{color:#72dfb1}
+#compat-status.compat-bad{color:#ff8492}
