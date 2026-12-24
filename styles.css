@@ -31,6 +31,14 @@ footer{padding-top:25px;text-align:center;color:#657386;font-size:9px;font-weigh
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 
+.payload-area{position:relative;margin:15px 0 0;text-align:center}
+.payload-toggle{min-width:180px;padding:12px 18px;border:1px solid #40536b;border-radius:6px;background:#121c29;color:#eaf2fc;font-size:11px;font-weight:900;letter-spacing:.14em;cursor:pointer}
+.payload-toggle span{margin-left:12px;color:#8bbcff;font-size:14px}
+.payload-toggle:focus-visible,.payload-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.payload-menu{display:grid;gap:8px;margin:10px auto 0;padding:12px;max-width:380px;border:1px solid #2a3b50;border-radius:8px;background:#101823;box-shadow:0 12px 32px #0006}
+.payload-item{width:100%;padding:12px;border:1px solid #304258;border-radius:5px;background:#172333;color:#dce8f7;text-align:left;font-size:11px;font-weight:800;letter-spacing:.04em}
+.payload-item:disabled{opacity:.45;cursor:not-allowed}
+.payload-note{margin:4px 0 0;color:#d6b879;font-size:10px;line-height:1.5}
 .payload-menu{margin:16px 0 0;padding:20px;border:1px solid #2a3b50;border-radius:9px;background:linear-gradient(155deg,#111b29,#0c1119);box-shadow:0 12px 32px #0003}
 .payload-heading{text-align:center;margin-bottom:15px}
 .payload-heading h2{margin:0;font-size:14px;letter-spacing:.14em}
