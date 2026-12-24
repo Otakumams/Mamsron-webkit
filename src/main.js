@@ -8,7 +8,8 @@ window.onerror = function (message, source, line, column, error) {
     msg += `\n@${source}:${line}:${column}`;
   }
 
-  logger.error(msg);
+  if (typeof logger !== 'undefined') logger.error(msg);
+  else console.error(msg);
   return true;
 };
 
@@ -21,7 +22,8 @@ window.onunhandledrejection = function (event) {
     msg += `\n${err.stack}`;
   }
 
-  logger.error(msg);
+  if (typeof logger !== 'undefined') logger.error(msg);
+  else console.error(msg);
 };
 //#endregion
 
@@ -131,6 +133,11 @@ async function main() {
 
   if (!result.ok) {
     logger.error(`verdict: ${result.verdict}`);
+    set_status('ÉCHEC');
+    if (launchButton) {
+      launchButton.disabled = false;
+      launchButton.textContent = 'RÉESSAYER';
+    }
     return;
   }
 
@@ -200,12 +207,19 @@ if (launchButton) {
     try {
       await main();
     } catch (error) {
-      logger.error((error && error.stack) || error);
+      const message = (error && error.stack) || String(error);
+      if (typeof logger !== 'undefined') logger.error(message);
+      else console.error(message);
       set_status('ÉCHEC');
       launchButton.disabled = false;
       launchButton.textContent = 'RÉESSAYER';
     }
   });
 } else {
-  main().catch((error) => logger.error((error && error.stack) || error));
+  main().catch((error) => {
+    const message = (error && error.stack) || String(error);
+    if (typeof logger !== 'undefined') logger.error(message);
+    else console.error(message);
+    set_status('ÉCHEC');
+  });
 }
