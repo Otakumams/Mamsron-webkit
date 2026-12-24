@@ -93,7 +93,7 @@ async function main() {
   if (!fw_supported) {
     const list =
       typeof SUPPORTED_FIRMWARES !== 'undefined' ? SUPPORTED_FIRMWARES.join(', ') : '(none)';
-    logger.info(`Firmware ${FW_VERSION} is not supported by ElNino.`);
+    logger.info(`Firmware ${FW_VERSION} is not supported by Mamsron.`);
     logger.info(`Supported firmwares: ${list}.`);
     set_status('Unsupported firmware');
     return;
@@ -167,7 +167,7 @@ function show_success() {
     const el = document.getElementById('success-banner');
     if (el) {
       el.innerHTML =
-        '\uD83C\uDFC4 <strong>Jailbreak complete!</strong> ElNino rode the wave all the way in &mdash; your PS5 is yours now. Go have some fun. \uD83E\uDD19';
+        '\uD83C\uDFC4 <strong>Jailbreak complete!</strong> Mamsron rode the wave all the way in &mdash; your PS5 is yours now. Go have some fun. \uD83E\uDD19';
       el.hidden = false;
     }
     set_status('Jailbroken');
