@@ -3,49 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050608">
-<title>MAMSRON — PS5</title>
-<link rel="stylesheet" href="styles.css?v=8">
+<meta name="theme-color" content="#080a0e">
+<title>MAMSRON HOST — PS5 14.00</title>
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <main class="app">
-  <header class="brand">
-    <div class="mark">M<span>.</span></div>
-    <div class="brand-copy"><h1>MAMSRON</h1><p>PS5 WEBKIT</p></div>
+  <header class="topbar">
+    <div class="brand"><div class="mark">M</div><div><h1>MAMSRON HOST</h1><p>PLAYSTATION 5 · WEBKIT</p></div></div>
+    <div class="top-status"><span class="status-light"></span> HOST LOCAL</div>
   </header>
 
-  <section class="launcher" aria-label="Lancement">
-    <div class="ps-mark" aria-hidden="true">PS5</div>
-    <p class="eyebrow">PLAYSTATION 5</p>
-    <h2>Jailbreak</h2>
-    <p class="description">Appuie sur le bouton pour démarrer.</p>
-    <p id="fw-detect" class="firmware" aria-live="polite" hidden></p>
-    <button id="launch-button" type="button">DÉMARRER</button>
-    <div class="status"><span id="status-dot"></span><span id="status-text">EN ATTENTE</span></div>
+  <section class="status-panel">
+    <div class="section-title">STATUS</div>
+    <div class="status-grid">
+      <div class="status-cell"><span>CONSOLE</span><strong>PLAYSTATION 5</strong></div>
+      <div class="status-cell"><span>FIRMWARE DÉTECTÉ</span><strong id="fw-detect">EN ATTENTE</strong></div>
+      <div class="status-cell"><span>ÉTAT</span><strong id="status-text">PRÊT</strong></div>
+    </div>
   </section>
 
-  <a class="dns-guide-link" href="src/dns-guide.html">GUIDE DNS</a>
+  <section class="panel">
+    <div class="section-title">FIRMWARE GROUP</div>
+    <div class="firmware-row">
+      <div class="firmware-label"><strong>PS5 · 14.00</strong><span>Hôte Mamsron</span></div>
+      <span class="firmware-tag">14.00</span>
+    </div>
+    <button id="launch-button" type="button">LANCER LE JAILBREAK</button>
+    <p class="hint">Utilise le navigateur de ta PS5 pour lancer le processus.</p>
+  </section>
 
-  <details class="output">
-    <summary><span>JOURNAL</span><span class="summary-state">Afficher</span></summary>
+  <section class="panel">
+    <div class="section-title">QUICK TOOLS</div>
+    <div class="tools-grid">
+      <a class="tool-button" href="src/dns-guide.html"><span class="tool-icon">DNS</span><span>Guide DNS</span></a>
+      <button class="tool-button" id="log-toggle" type="button"><span class="tool-icon">LOG</span><span>Journal d’exécution</span></button>
+    </div>
+  </section>
+
+  <details class="output" id="log-panel">
+    <summary><span>EXECUTION LOG</span><span class="summary-state">Afficher</span></summary>
     <div id="log-output"><div class="welcome">En attente du lancement…</div><pre id="console"></pre></div>
   </details>
 
   <p id="success-banner" class="success-banner" role="status" hidden></p>
   <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>
-  <footer>MAMSRON</footer>
+  <footer>DESIGNED FOR MAMSRON · COMMUNITY HOST</footer>
 </main>
 <script>
 (function () {
-  const FALLBACK = 'https://breadjs.github.io/elnino/src/main.js';
   const script = document.createElement('script');
   script.src = 'src/main.js?v=' + Date.now();
   script.onerror = function () {
     const fallback = document.createElement('script');
-    fallback.src = FALLBACK + '?v=' + Date.now();
+    fallback.src = 'https://breadjs.github.io/elnino/src/main.js?v=' + Date.now();
     document.body.appendChild(fallback);
   };
   document.body.appendChild(script);
+})();
+(function () {
+  const toggle = document.getElementById('log-toggle');
+  const panel = document.getElementById('log-panel');
+  if (toggle && panel) toggle.addEventListener('click', function () {
+    panel.open = !panel.open;
+    if (panel.open) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
 })();
 </script>
 </body>
