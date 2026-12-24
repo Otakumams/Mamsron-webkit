@@ -30,6 +30,28 @@
   </section>
 
   <p id="success-banner" class="success-banner" role="status" hidden></p>
+
+  <section id="payload-menu" class="payload-menu" aria-labelledby="payload-title" hidden>
+    <div class="payload-heading">
+      <h2 id="payload-title">PAYLOADS</h2>
+      <p>Choisis un payload à lancer individuellement.</p>
+    </div>
+    <div class="payload-list">
+      <article class="payload-card">
+        <div><h3>Kstuff</h3><p>Module de support kernel</p></div>
+        <button type="button" disabled aria-describedby="payload-loader-status">LANCER</button>
+      </article>
+      <article class="payload-card">
+        <div><h3>Shadow Mount Plus</h3><p>Gestion des montages</p></div>
+        <button type="button" disabled aria-describedby="payload-loader-status">LANCER</button>
+      </article>
+      <article class="payload-card">
+        <div><h3>Next</h3><p>nexHEN-PS5.elf</p></div>
+        <button type="button" disabled aria-describedby="payload-loader-status">LANCER</button>
+      </article>
+    </div>
+    <p id="payload-loader-status" class="payload-note" role="status">Chargeur de payloads à connecter.</p>
+  </section>
   <p id="restart-banner" class="restart-banner" role="alert" hidden>Une erreur est survenue — redémarre ta PS5 puis recharge la page.</p>
 
   <footer>Designed for Mamsron</footer>
